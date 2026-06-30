@@ -1,0 +1,50 @@
+完整工作流程：
+
+# 一、确保你在主分支上并保持最新
+git switch main
+// 拉取最新到远程代码
+git pull origin main
+
+# 二、创建并切换到新分支
+// 创建并立即切换
+git checkout -b feature/你的功能名称
+git switch -c feature/你的功能名称
+
+// 分两步做
+git branch feature/你的功能名称  // 创建
+git checkout feature/你的功能名称
+> 分支命名建议：feature/用户登录、bugfix/修复空指针、hotfix/紧急补丁
+
+# 三、在新分支上工作
+git branch
+// add,commit...
+
+# 四、推送新分支
+
+git push -u origin feature/你的功能名称
+
+
+# 五、合并回主分支
+
+## 1. 通过pull request / merge request(团队协作常用)
+* 在github上创建pull reauest
+* 团队Code Review后由管理员合并
+* 企业的标准做法
+
+## 2. 命令行合并（个人项目或者小团队）
+// 1. 切换回主分支
+git checkout main  / git switch main
+
+// 2. 确保主分支是最新的
+git pull origin main
+
+// 3. 合并功能分支
+git merge feature/你的功能名称
+
+// 4. 推送合并后的主分支
+git push origin main
+
+# 六、清理已经合并的分支
+git branch -d feature/你的功能名称
+// 删除远程分支
+git push origin --delete feature/你的功能名称
