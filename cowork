@@ -1,0 +1,32 @@
+----------------------------------------
+# 一、同事上传新代码，帮同事看
+1. 获取远程最新分支信息(origin/feature/colleague-B)
+  git fetch origin // 不使用git pull origin main防止干扰本地工作
+2. 创建一个新的worktree来查看同事分支
+  git worktree add ../project-colleague feature/colleague
+  
+备注：如果分支还没有拉取到本地：自动创建本地追踪分支
+  git worktree add ../project-colleague origin/feature/colleague
+
+3. 切换到新目录查看代码
+  cd ../project-colleague
+  git branch
+
+4. 提意见
+  # 在 worktree 目录中
+  # 修改代码...
+  git add .
+  git commit -m "review: 给同事的建议修改"
+  git push origin feature/colleague-B
+
+5. 删除worktree
+  # 先退出 worktree 目录
+  cd ../project  # 回到你的主项目目录
+  
+  # 删除 worktree（自动清理）
+  git worktree remove ../project-colleague-B
+  
+  # 或者手动删除目录后清理
+rm -rf ../project-colleague-B
+git worktree prune
+  
