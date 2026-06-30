@@ -33,3 +33,10 @@ git worktree list
 
 # 推送远程分支
 git push origin test1
+
+
+命令	                                            结果
+git worktree add ../task1 -b test1	            创建新分支 test1 并切换 ✅
+git worktree add ../task1 test1	                基于已有的分支 test1 创建 worktree（不会新建分支）
+git worktree add ../task1	                      基于当前分支创建 worktree（不创建新分支）
+git worktree add ../task1 -b test1 origin/main	基于远程 main 创建新分支 test1
