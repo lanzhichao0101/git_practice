@@ -48,3 +48,6 @@ git push origin main
 git branch -d feature/你的功能名称
 // 删除远程分支
 git push origin --delete feature/你的功能名称
+
+
+git pull = git fetch + git merge
