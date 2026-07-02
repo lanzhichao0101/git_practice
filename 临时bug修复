@@ -1,0 +1,45 @@
+在增加新功能的时候出现bug
+
+# 1. 暂存当前没写完的代码
+
+# 把当前所有半成品代码临时存起来
+git stash
+# 查看暂存记录（可选，确认保存成功）
+git stash list
+
+# 2. 切换到线上稳定主干main
+git checkout main
+git pull origin main
+
+# 3. 基于main新建并进入hotfix修复分支
+git checkout -b hotfix/P0-支付空指针奔溃 main
+
+# 4. 在hotfix上做修复
+git add .
+git commit -m "fix: 修复线上空指针P0奔溃"
+git push -u origin hotfix/P0-支付空指针奔溃
+
+# 5. 修复上线完成后
+
+// 切回main，合并hotfix
+git checkout main
+git merge --no-ff hotfix/P0-支付空指针奔溃
+git push origin main
+
+// 切回日常开发分支develop ，同步修复代码
+git checkout develop
+git merge --no-ff hotfix/P0-支付空指针奔溃
+git push origin develop
+
+// 删除hotfix分支（本地和远程都删除）
+git branch -d hotfix/P0-支付空指针奔溃
+git push origin --delete hotfix/P0-支付空指针奔溃
+
+# 6. 切回原来的分支
+git checkout feature/状态管理架构
+//把之前stash暂存的半成品代码恢复
+git stash pop
+# 3. 拉取公共分支最新代码（包含hotfix修复）并合并
+git pull origin develop
+
+
